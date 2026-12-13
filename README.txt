@@ -1,5 +1,5 @@
 FAHRERKALENDER · KV-FAHRDIENST
-Version 2.0 · Offline-Prototyp
+Version 3.0 · Offline-Prototyp
 
 DATEIEN
 - index.html: vollständige App (HTML, CSS und JavaScript in einer Datei)
@@ -22,7 +22,15 @@ DATENSCHUTZ
 Die App verwendet ausschließlich den lokalen Browser-Speicher (localStorage). Es gibt keine Anmeldung, keine Cloud-Synchronisierung und keine Übertragung von Dienstdaten. Die App-Dateien liegen auf GitHub Pages; persönliche Einträge werden nicht dorthin hochgeladen.
 
 IPHONE / UPDATE
-Nach dem Aktualisieren der Dateien auf GitHub Pages kann es nötig sein, die installierte App vollständig zu schließen und erneut zu öffnen. Der Service-Worker-Cache wurde auf Version 2 aktualisiert.
+Nach dem Aktualisieren der Dateien auf GitHub Pages kann es nötig sein, die installierte App vollständig zu schließen und erneut zu öffnen. Der Service-Worker-Cache wurde auf Version 3 aktualisiert.
 
 WICHTIG
 Vor dem Austausch der Dateien bitte in der bisherigen App unter „Backup exportieren“ eine JSON-Sicherung erstellen. Auch wenn die Datenstruktur kompatibel gehalten wurde, sollte das Backup aufbewahrt werden. Browserdaten löschen, privates Surfen oder ein Gerätewechsel können lokale Einträge entfernen.
+
+
+Version 3 - Ergänzungen:
+- Arztverwaltung speichert Name und Adresse gemeinsam; die Adresse wird beim Auswählen eines Arztes in den Einsatzblock übernommen.
+- Dienste können mit „Speichern & minimieren“ eingeklappt werden. Status: grün (fertig), orange (in Bearbeitung), rot (nicht begonnen).
+- Standby (nicht abgerufen) ist als eigener Tageseintrag verfügbar.
+- Manuelle Uhrzeitfelder bleiben für Dienst- und Standby-Zeiten bearbeitbar.
+- Alte Arztlisten aus Backups mit reinen Namenseinträgen werden beim Laden/Import in das neue Format übernommen.
