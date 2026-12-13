@@ -1,43 +1,33 @@
 FAHRERKALENDER · KV-FAHRDIENST
-Version 3.0 · Offline-Prototyp
+Version 6 · Update-Paket
 
-DATEIEN
-- index.html: vollständige App (HTML, CSS und JavaScript in einer Datei)
-- manifest.webmanifest und sw.js: PWA-Dateien für Installation und Offline-Cache über HTTPS
+DATEIEN IM HAUPTVERZEICHNIS
+- index.html: vollständige App (HTML, CSS und JavaScript)
+- manifest.webmanifest: PWA-Manifest
+- sw.js: Offline-Cache und Aktualisierung
 
-ÄNDERUNGEN IN VERSION 2
-- Kilometerstand nur einmal pro Dienst: KM Anfang und KM Ende, automatische Gesamtdifferenz.
-- Einsatzblöcke enthalten keine Kilometerfelder mehr. Arzt, Adresse, Fahrzeug und Fahrten bleiben je Einsatzblock erfasst.
-- Fahrtenzähler je Einsatzblock mit Plus- und Minus-Schaltfläche.
-- Tage können als Dienst, Frei oder Urlaub eingetragen werden.
-- Dienstarten werden abhängig vom Wochentag angeboten:
-  Montag/Dienstag: Nacht 19:00–07:00
-  Mittwoch/Freitag: Früh 13:00–22:00 oder Spät 22:00–07:00
-  Donnerstag: Nacht 19:00–07:00 oder Nacht kurz 19:00–01:00
-  Samstag/Sonntag: Tag 07:00–19:00 oder Nacht 19:00–07:00
-- Uhrzeiten sind manuell als HH:MM eingebbar und werden nach Auswahl einer Schicht vorausgefüllt.
-- Vorhandene lokale Daten werden weiterverwendet. Alte KM-Anfangswerte aus Einsatzblöcken werden, soweit vorhanden, zum Dienst übernommen (erster vorhandener Anfangsstand und letzter vorhandener Endstand).
+ENTHALTENE FUNKTIONEN
+- Kilometerstand einmal pro Dienst (Anfang und Ende), nicht je Einsatzblock.
+- Mehrere Einsatzblöcke je Dienst mit Arzt, Adresse, Fahrzeug und Fahrtenzähler.
+- Arztliste speichert Name und Adresse. Die Adresse kann im Tab „Ärzte“ jederzeit geändert werden.
+- Bei Auswahl eines Arztes wird dessen aktuell gespeicherte Adresse automatisch in den Einsatzblock übernommen.
+- Bereits gespeicherte ältere Protokolle bleiben bei späteren Adressänderungen unverändert.
+- Speichern & minimieren mit Statusanzeige: grün = fertig, orange = in Bearbeitung, rot = nicht begonnen.
+- Standby (nicht abgerufen) ohne Dienstzeiten und ohne Kilometerfelder. Speichern minimiert den Eintrag.
+- Frei und Urlaub als eigene Tageseinträge.
+- Schichtvorschläge abhängig vom Wochentag; Uhrzeiten können manuell geändert werden.
+- JSON-Backup/Import und CSV-Export.
+- Lokale Speicherung auf dem Gerät. Keine Anmeldung und keine Cloud-Synchronisierung.
 
-DATENSCHUTZ
-Die App verwendet ausschließlich den lokalen Browser-Speicher (localStorage). Es gibt keine Anmeldung, keine Cloud-Synchronisierung und keine Übertragung von Dienstdaten. Die App-Dateien liegen auf GitHub Pages; persönliche Einträge werden nicht dorthin hochgeladen.
-
-IPHONE / UPDATE
-Nach dem Aktualisieren der Dateien auf GitHub Pages kann es nötig sein, die installierte App vollständig zu schließen und erneut zu öffnen. Der Service-Worker-Cache wurde auf Version 3 aktualisiert.
+UPDATE AUF GITHUB PAGES
+1. Vor dem Update in der bisherigen App ein JSON-Backup exportieren.
+2. ZIP-Datei entpacken.
+3. Die drei Dateien index.html, manifest.webmanifest und sw.js aus diesem Ordner in das Hauptverzeichnis des GitHub-Repositories hochladen und die vorhandenen Dateien ersetzen.
+4. Auf GitHub „Commit changes“ ausführen.
+5. Unter „Actions“ warten, bis „pages build and deployment“ erfolgreich abgeschlossen ist.
+6. Die App auf dem iPhone vollständig schließen und danach erneut öffnen. Wenn noch die alte Ansicht erscheint, in Safari die Website neu laden und die Home-Bildschirm-App danach erneut starten.
 
 WICHTIG
-Vor dem Austausch der Dateien bitte in der bisherigen App unter „Backup exportieren“ eine JSON-Sicherung erstellen. Auch wenn die Datenstruktur kompatibel gehalten wurde, sollte das Backup aufbewahrt werden. Browserdaten löschen, privates Surfen oder ein Gerätewechsel können lokale Einträge entfernen.
-
-
-Version 3 - Ergänzungen:
-- Arztverwaltung speichert Name und Adresse gemeinsam; die Adresse wird beim Auswählen eines Arztes in den Einsatzblock übernommen.
-- Dienste können mit „Speichern & minimieren“ eingeklappt werden. Status: grün (fertig), orange (in Bearbeitung), rot (nicht begonnen).
-- Standby (nicht abgerufen) ist als eigener Tageseintrag verfügbar.
-- Manuelle Uhrzeitfelder bleiben für Dienst- und Standby-Zeiten bearbeitbar.
-- Alte Arztlisten aus Backups mit reinen Namenseinträgen werden beim Laden/Import in das neue Format übernommen.
-
-
-Version 5 - Arztadressen bearbeiten:
-- Im Tab „Ärzte“ kann die gespeicherte Adresse jedes Arztes nachträglich geändert und gespeichert werden.
-- Beim Auswählen eines Arztes im Einsatzblock wird die aktuell in der Arztliste gespeicherte Adresse automatisch in das Dienstprotokoll übernommen.
-- Hat ein neu ausgewählter Arzt keine gespeicherte Adresse, wird eine zuvor im Einsatzblock stehende Adresse geleert, damit keine falsche alte Adresse stehen bleibt.
-- Bereits gespeicherte historische Einsatzblöcke werden bei einer späteren Adressänderung nicht rückwirkend verändert.
+Die ZIP-Datei selbst nicht als ZIP-Datei ins Repository legen. Die drei enthaltenen Dateien müssen entpackt im Hauptverzeichnis liegen.
+Das Repository enthält den Programmcode. Persönliche Dienst- und Fahrerdaten werden von dieser App lokal im Browser-Speicher gehalten und nicht zu GitHub hochgeladen.
+Vor dem Austausch bitte ein JSON-Backup aufbewahren. Beim Austausch der Dateien bleibt der lokale Speicher normalerweise erhalten; eine Garantie gegen Geräte-/Browserdatenverlust gibt es nicht.
