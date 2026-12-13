@@ -1,4 +1,4 @@
-const CACHE = 'fahrerkalender-v8';
+const CACHE = 'fahrerkalender-v9';
 const CORE = ['./', './index.html', './manifest.webmanifest'];
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
