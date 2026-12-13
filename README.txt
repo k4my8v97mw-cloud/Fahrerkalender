@@ -34,3 +34,10 @@ Version 3 - Ergänzungen:
 - Standby (nicht abgerufen) ist als eigener Tageseintrag verfügbar.
 - Manuelle Uhrzeitfelder bleiben für Dienst- und Standby-Zeiten bearbeitbar.
 - Alte Arztlisten aus Backups mit reinen Namenseinträgen werden beim Laden/Import in das neue Format übernommen.
+
+
+Version 5 - Arztadressen bearbeiten:
+- Im Tab „Ärzte“ kann die gespeicherte Adresse jedes Arztes nachträglich geändert und gespeichert werden.
+- Beim Auswählen eines Arztes im Einsatzblock wird die aktuell in der Arztliste gespeicherte Adresse automatisch in das Dienstprotokoll übernommen.
+- Hat ein neu ausgewählter Arzt keine gespeicherte Adresse, wird eine zuvor im Einsatzblock stehende Adresse geleert, damit keine falsche alte Adresse stehen bleibt.
+- Bereits gespeicherte historische Einsatzblöcke werden bei einer späteren Adressänderung nicht rückwirkend verändert.
