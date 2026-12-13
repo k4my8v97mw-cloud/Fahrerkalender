@@ -1,16 +1,16 @@
-FAHRERKALENDER · UPDATE V7
+FAHRERKALENDER · UPDATE V8
 
-ÄNDERUNGEN
-- Standby hat eine eigene Schaltfläche „Standby speichern & minimieren“. Beim Speichern werden Schicht, Uhrzeiten, Kilometerfelder und Einsatzblöcke geleert. Der Eintrag wird als abgeschlossen gespeichert und in der Wochenübersicht eingeklappt.
-- Im Tab „Ärzte“ können gespeicherte Adressen nachträglich geändert werden. Änderungen werden beim Verlassen des Adressfeldes automatisch lokal gespeichert; die Schaltfläche speichert ebenfalls sofort.
-- Bei Auswahl eines Arztes im Dienstprotokoll wird dessen aktuell gespeicherte Adresse automatisch in den Einsatzblock übernommen.
-- Die bestehende lokale Speicherkennung bleibt unverändert (kv_fahrerkalender_v1), damit vorhandene Einträge erhalten bleiben.
+ÄNDERUNG IM TAB „ÄRZTE“
+- Die Arztliste ist standardmäßig kompakt. Sichtbar ist zunächst nur der Name des Arztes und die Schaltfläche zum Entfernen.
+- Erst wenn du auf den Namen klickst, klappt der Eintrag auf und zeigt das Adressfeld sowie „Adresse speichern“.
+- Ein erneuter Klick auf den Namen klappt den Eintrag wieder zu.
+- Die Adresse kann jederzeit geändert und lokal gespeichert werden.
+- Die aktuell gespeicherte Adresse wird bei Auswahl des Arztes weiterhin automatisch in einen neuen Einsatzblock übernommen.
 
 INSTALLATION
-1. Vorher in der App ein JSON-Backup exportieren.
-2. Die Dateien index.html, manifest.webmanifest und sw.js direkt im Hauptverzeichnis des GitHub-Repositories ersetzen.
-3. Commit changes ausführen und unter Actions auf den erfolgreichen Pages-Build warten.
+1. Vor dem Austausch ein JSON-Backup aus der App exportieren.
+2. index.html, manifest.webmanifest und sw.js direkt im Hauptverzeichnis des GitHub-Repositories ersetzen.
+3. Commit changes ausführen und auf den erfolgreichen GitHub-Pages-Build warten.
 4. Die installierte App vollständig schließen und erneut öffnen.
 
-DATEN
-Persönliche Einträge werden weiterhin nur im lokalen Speicher des Geräts gehalten.
+Die lokale Speicherkennung bleibt unverändert: kv_fahrerkalender_v1.
